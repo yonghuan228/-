@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱你的 Bug</title>
+    <style>
+        /* 页面基础样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000; /* 黑色背景更显浪漫 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* 标题文字样式 */
+        .text {
+            font-family: "微软雅黑", sans-serif;
+            font-size: 24px;
+            color: #ff69b4; /* 粉色文字 */
+            text-align: center;
+            z-index: 1; /* 保证文字在爱心上层 */
+        }
+        /* 动态爱心特效（CSS 绘制+动画） */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            animation: fall 3s linear infinite;
+            opacity: 0.8;
+        }
+        /* 爱心下落动画 */
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: rotate(45deg) scale(0.8);
+            }
+            100% {
+                top: 110%;
+                transform: rotate(45deg) scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 核心文案 -->
+    <div class="text">
+        <p>我算过了，</p >
+        <p>爱淼淼的 bug 永远修不好</p >
+    </div>
+
+    <!-- 动态爱心生成脚本 -->
+    <script>
+        // 定时生成爱心
+        setInterval(createHeart, 300); 
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            // 随机横向位置
+            heart.style.left = Math.random() * 100 + "%"; 
+            // 随机动画延迟，让爱心下落更自然
+            heart.style.animationDelay = Math.random() * 2 + "s"; 
+            document.body.appendChild(heart);
+            // 爱心消失后删除节点，优化性能
+            setTimeout(() => heart.remove(), 3000); 
+        }
+    </script>
+</body>
+</html>
